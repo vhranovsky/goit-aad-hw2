@@ -19,9 +19,37 @@
 - **Логування:** `V_Logger` записує кожен крок у `log.json`.
 
 ## 4. Інструкція запуску
-1. Створити віртуальне середовище та встановити залежності:
+1. **Клонуйте репозиторій та перейдіть у папку проєкту:**
+   ```bash
+   git clone <посилання-на-ваш-репозиторій>
+   cd goit-aad-hw2
+   ```
+
+2. **Створіть та активуйте віртуальне середовище (рекомендовано):**
+   * Для Windows:
+     ```bash
+     python -m venv venv
+     venv\Scripts\activate
+     ```
+   * Для Linux / macOS:
+     ```bash
+     python3 -m venv venv
+     source venv/bin/activate
+     ```
+
+3. **Встановіть необхідні залежності:**
    ```bash
    pip install -r requirements.txt
+   ```
+
+4. **Налаштуйте змінні оточення:**
+   Створіть файл `.env` у корені проєкту та додайте необхідні API-ключі (наприклад, `OPENAI_API_KEY=ваш_ключ`, `LLM_PROVIDER=openrouter`, `OPENROUTER_MODEL="openai/gpt-4o-mini"`).
+
+5. **Запустіть скрипт:**
+   * Запуск тестів:
+     ```bash
+     python test_runner.py
+     ```
 
 ## 5. Аналіз результатів
 Чи правильно агент обирав tools?
