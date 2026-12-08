@@ -21,7 +21,7 @@
 ## 4. Інструкція запуску
 1. **Клонуйте репозиторій та перейдіть у папку проєкту:**
    ```bash
-   git clone <посилання-на-ваш-репозиторій>
+   git clone "https://github.com/vhranovsky/goit-aad-hw2.git"
    cd goit-aad-hw2
    ```
 
