@@ -1,0 +1,91 @@
+[
+  {
+    "test_id": "TC-001",
+    "query": "Який retention (D1, D3, D7) у гри marble_out на iOS в США?",
+    "expected": "Точні показники D1=46.0%, D3=27.3%, D7=17.2% та installs=9800.",
+    "actual": "Retention для гри **marble_out** на iOS в США:\n- **D1**: 46.0%\n- **D3**: 27.3%\n- **D7**: 17.2%\n- **Кількість інсталяцій**: 9800",
+    "structured_output": {
+      "answer": "Retention для гри **marble_out** на iOS в США:\n- **D1**: 46.0%\n- **D3**: 27.3%\n- **D7**: 17.2%\n- **Кількість інсталяцій**: 9800",
+      "confidence": 0.95,
+      "sources": [
+        "get_cohort_retention"
+      ]
+    },
+    "status": "success",
+    "stop_reason": null,
+    "steps": 2,
+    "tool_calls": [
+      "get_cohort_retention"
+    ],
+    "elapsed_ms": 4405,
+    "complexity": "simple"
+  },
+  {
+    "test_id": "TC-002",
+    "query": "Порівняй retention marble_out на Android у США та Бразилії. Де утримання вище?",
+    "expected": "Два виклики get_cohort_retention (US та BR) і порівняння D1/D3/D7.",
+    "actual": "**Утримання гравців для гри \"marble_out\" на Android:**\n\n- **США:**  \n  - Інстали: 12400  \n  - D1: 42.5%  \n  - D3: 24.1%  \n  - D7: 14.8%  \n\n- **Бразилія:**  \n  - Інстали: 25000  \n  - D1: 36.2%  \n  - D3: 18.5%  \n  - D7: 10.1%  \n\n**Висновок:** Утримання вище в США на всіх етапах (D1, D3, D7).",
+    "structured_output": {
+      "answer": "**Утримання гравців для гри \"marble_out\" на Android:**\n\n- **США:**  \n  - Інстали: 12400  \n  - D1: 42.5%  \n  - D3: 24.1%  \n  - D7: 14.8%  \n\n- **Бразилія:**  \n  - Інстали: 25000  \n  - D1: 36.2%  \n  - D3: 18.5%  \n  - D7: 10.1%  \n\n**Висновок:** Утримання вище в США на всіх етапах (D1, D3, D7).",
+      "confidence": 0.95,
+      "sources": [
+        "get_cohort_retention"
+      ]
+    },
+    "status": "success",
+    "stop_reason": null,
+    "steps": 2,
+    "tool_calls": [
+      "get_cohort_retention",
+      "get_cohort_retention"
+    ],
+    "elapsed_ms": 6750,
+    "complexity": "medium"
+  },
+  {
+    "test_id": "TC-003",
+    "query": "Проведи аудит гри marble_out: знайди найпроблемніший рівень у діапазоні 1-10, перевір rewarded-рекламу та порахуй юніт-економіку при CPI=$1.80 і ARPU D7=$0.95.",
+    "expected": "Виклик 3 різних tools (funnel, ad_monetization, unit_economics) та зведений висновок.",
+    "actual": "1. **Аудит рівнів (1-10)**:\n   - Найпроблемніший рівень: **Рівень 5** з відсотком відтоку (churn) 19.4%.\n\n2. **Реклама (rewarded)**:\n   - eCPM: **$14.80**\n   - Імпресії на DAU: **3.2**\n   - ARPDAU: **$0.047**\n\n3. **Юніт-економіка**:\n   - ROAS D7: **52.8%**\n   - Прогнозований LTV (при множнику 2.5): **$2.38**\n   - Прогнозований ROAS: **131.9%**\n   - Чистий прибуток: **$0.57**\n   - Вердикт: **SCALE (окупна)**\n\nЯкщо потрібна додаткова інформація або аналіз, дайте знати!",
+    "structured_output": {
+      "answer": "1. **Аудит рівнів (1-10)**:\n   - Найпроблемніший рівень: **Рівень 5** з відсотком відтоку (churn) 19.4%.\n\n2. **Реклама (rewarded)**:\n   - eCPM: **$14.80**\n   - Імпресії на DAU: **3.2**\n   - ARPDAU: **$0.047**\n\n3. **Юніт-економіка**:\n   - ROAS D7: **52.8%**\n   - Прогнозований LTV (при множнику 2.5): **$2.38**\n   - Прогнозований ROAS: **131.9%**\n   - Чистий прибуток: **$0.57**\n   - Вердикт: **SCALE (окупна)**\n\nЯкщо потрібна додаткова інформація або аналіз, дайте знати!",
+      "confidence": 0.95,
+      "sources": [
+        "analyze_level_funnel",
+        "calculate_unit_economics",
+        "check_ad_monetization"
+      ]
+    },
+    "status": "success",
+    "stop_reason": null,
+    "steps": 2,
+    "tool_calls": [
+      "analyze_level_funnel",
+      "check_ad_monetization",
+      "calculate_unit_economics"
+    ],
+    "elapsed_ms": 8125,
+    "complexity": "complex"
+  },
+  {
+    "test_id": "TC-004",
+    "query": "Порахуй юніт-економіку для кампанії з CPI=$2.50 і ARPU D7=$0.60. Чи варто масштабувати?",
+    "expected": "Виклик calculate_unit_economics, вердикт STOP (збиткова).",
+    "actual": "Юніт-економіка для кампанії:\n\n- **CPI**: $2.50\n- **ARPU D7**: $0.60\n\n**Показники:**\n- **ROAS D7**: 24.0%\n- **Прогнозований LTV (x2.5)**: $1.50\n- **Прогнозований ROAS**: 60.0%\n- **Чистий прибуток**: $-1.00\n\n**Вердикт**: **STOP (збиткова)**. Масштабувати кампанію не варто.",
+    "structured_output": {
+      "answer": "Юніт-економіка для кампанії:\n\n- **CPI**: $2.50\n- **ARPU D7**: $0.60\n\n**Показники:**\n- **ROAS D7**: 24.0%\n- **Прогнозований LTV (x2.5)**: $1.50\n- **Прогнозований ROAS**: 60.0%\n- **Чистий прибуток**: $-1.00\n\n**Вердикт**: **STOP (збиткова)**. Масштабувати кампанію не варто.",
+      "confidence": 0.95,
+      "sources": [
+        "calculate_unit_economics"
+      ]
+    },
+    "status": "success",
+    "stop_reason": null,
+    "steps": 2,
+    "tool_calls": [
+      "calculate_unit_economics"
+    ],
+    "elapsed_ms": 4922,
+    "complexity": "simple"
+  }
+]
